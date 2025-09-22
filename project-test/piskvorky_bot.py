@@ -55,8 +55,14 @@ def main():
                 print("Toto pole je již obsazené!")
                 continue
         else:
+            import time, sys
             hrac = 'O'
-            print("Bot je na tahu.")
+            print("Bot je na tahu.", end='')
+            for i in range(3):
+                print('.', end='')
+                sys.stdout.flush()
+                time.sleep(0.5)
+            print()
             tah_b = tah_bota(pole)
             if tah_b:
                 x, y = tah_b
